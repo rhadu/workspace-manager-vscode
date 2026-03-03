@@ -1,0 +1,84 @@
+{
+  "name": "workspace-manager",
+  "displayName": "Workspace Manager",
+  "description": "Manage multi-repo workspace copies using git worktrees with auto-port assignment",
+  "version": "0.1.0",
+  "publisher": "scopeworker",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "workspaceContains:.workspace.json"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "workspace-manager",
+          "title": "Workspaces",
+          "icon": "$(folder-library)"
+        }
+      ]
+    },
+    "views": {
+      "workspace-manager": [
+        {
+          "id": "workspaceManager.workspaces",
+          "name": "Workspaces"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "workspaceManager.new",
+        "title": "Workspace: New",
+        "icon": "$(add)"
+      },
+      {
+        "command": "workspaceManager.switch",
+        "title": "Workspace: Switch",
+        "icon": "$(arrow-swap)"
+      },
+      {
+        "command": "workspaceManager.remove",
+        "title": "Workspace: Remove",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "workspaceManager.refresh",
+        "title": "Workspace: Refresh",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "workspaceManager.new",
+          "when": "view == workspaceManager.workspaces",
+          "group": "navigation"
+        },
+        {
+          "command": "workspaceManager.refresh",
+          "when": "view == workspaceManager.workspaces",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.74.0",
+    "@vscode/vsce": "^2.19.0",
+    "typescript": "^5.3.0"
+  }
+}
